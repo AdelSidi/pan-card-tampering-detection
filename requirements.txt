@@ -5,3 +5,9 @@ opencv-python==4.4.0.46
 Pillow==8.0.1
 tensorflow==2.3.1
 scikit-image==0.17.2
+
+# Ajout : Flask 1.1.1 ne fonctionne pas avec les versions récentes de ces paquets
+Jinja2<3.1
+MarkupSafe<2.1
+Werkzeug<2.1
+itsdangerous<2.1

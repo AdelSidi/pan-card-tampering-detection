@@ -1,14 +1,27 @@
-Step to run application:
-Step 1:	Create the copy of the project.
-Step 2: Open command prompt and change your current path 
-to folder where you can find 'app.py' file.
-Step 3: Create environment by command given below-
-conda create -name <environment name>
-Step 4: Activate environment by command as follows-
-conda activate <environment name>
-Step 5: Use command below to install required dependencies-
-python -m pip install -r requirements.txt
-Step 6: Run application by command;
+# Détection de falsification de cartes PAN
+
+Application Flask qui compare l'image d'une carte PAN (carte fiscale indienne) à une image de référence et signale les différences.
+
+Projet d'apprentissage réalisé à partir d'un tutoriel Pianalytix.
+
+## Principe
+
+1. Les deux images sont mises à la même taille et converties en niveaux de gris.
+2. Leur similarité structurelle (SSIM) est calculée avec scikit-image.
+3. Les zones différentes sont encadrées avec OpenCV, et l'application affiche le pourcentage de similarité.
+
+## Lancer l'application
+
+Versions d'origine du projet : Python 3.6 à 3.8.
+
+```bash
+pip install -r requirements.txt
 python app.py
-You will get url copy it and paste in browser.
-Step 7: You have sample_data folder where you can get images to test.
+```
+
+Ouvrir http://127.0.0.1:5000 et envoyer une image du dossier `sample_data/`.
+
+## Limites
+
+- La comparaison se fait avec une seule image de référence : ce n'est pas un contrôle d'authenticité.
+- Les valeurs de `config.py` sont des exemples du tutoriel, à ne pas utiliser en production.
