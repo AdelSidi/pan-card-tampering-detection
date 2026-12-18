@@ -1,27 +1,27 @@
-# Détection de falsification de cartes PAN
+# PAN card tampering detection
 
-Application Flask qui compare l'image d'une carte PAN (carte fiscale indienne) à une image de référence et signale les différences.
+Flask application that compares an image of a PAN card (Indian tax ID card) with a reference image and highlights the differences.
 
-Projet d'apprentissage réalisé à partir d'un tutoriel Pianalytix.
+Learning project based on a Pianalytix tutorial.
 
-## Principe
+## How it works
 
-1. Les deux images sont mises à la même taille et converties en niveaux de gris.
-2. Leur similarité structurelle (SSIM) est calculée avec scikit-image.
-3. Les zones différentes sont encadrées avec OpenCV, et l'application affiche le pourcentage de similarité.
+1. Both images are resized to the same size and converted to grayscale.
+2. Their structural similarity (SSIM) is computed with scikit-image.
+3. Differing areas are outlined with OpenCV, and the application displays the similarity percentage.
 
-## Lancer l'application
+## Run the application
 
-Versions d'origine du projet : Python 3.6 à 3.8.
+Original project versions: Python 3.6 to 3.8.
 
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
 
-Ouvrir http://127.0.0.1:5000 et envoyer une image du dossier `sample_data/`.
+Open http://127.0.0.1:5000 and upload an image from the `sample_data/` folder.
 
-## Limites
+## Limitations
 
-- La comparaison se fait avec une seule image de référence : ce n'est pas un contrôle d'authenticité.
-- Les valeurs de `config.py` sont des exemples du tutoriel, à ne pas utiliser en production.
+- The comparison uses a single reference image: it is not an authenticity check.
+- The values in `config.py` are examples from the tutorial; do not use them in production.
